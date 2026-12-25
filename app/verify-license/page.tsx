@@ -6,9 +6,13 @@ import { GUIDES } from '@/config/guides'
 import VerifyClient from './VerifyClient'
 
 const canonical = 'https://proguild.ai/verify-license'
-const title = 'Verify a Florida Contractor’s License | ProGuild'
+// Title/description lead with the terms that actually drive impressions in GSC
+// ("dbpr license search", "contractor license lookup florida") rather than
+// "verify" — the page ranked ~pos 15 partly because the title didn't match the
+// high-volume lookup/search intent. "Free" lifts CTR.
+const title = 'Florida Contractor License Lookup — Free DBPR Search | ProGuild'
 const description =
-  'Check whether a Florida contractor is licensed. Search by name or DBPR license number against ProGuild’s directory built from official Florida DBPR records, and learn how to confirm any license on the state portal.'
+  'Free Florida contractor license lookup. Search any contractor by name or DBPR license number to check license status, trade and expiry — built from official Florida DBPR records.'
 
 export const metadata: Metadata = {
   title,
@@ -24,6 +28,14 @@ export const metadata: Metadata = {
 }
 
 const FAQ = [
+  {
+    q: 'How do I do a DBPR license search?',
+    a: 'DBPR — the Florida Department of Business and Professional Regulation — keeps the official license database for state construction trades. Run a DBPR license search by contractor name or license number in the search above, or go directly to the state portal at myfloridalicense.com. ProGuild’s records are built from the same DBPR data, so you can look a contractor up by name even when you don’t have their license number.',
+  },
+  {
+    q: 'Can I look up a Florida contractor by name instead of license number?',
+    a: 'Yes. Enter the contractor’s or company’s name in the search above and ProGuild matches it against Florida DBPR records to return the license number, trade and status. That’s useful when a contractor gives you a name or company but not a license number — a common first step before hiring.',
+  },
   {
     q: 'How do I check if a contractor is licensed in Florida?',
     a: 'Every state-level construction license in Florida is issued by the Department of Business and Professional Regulation (DBPR). You can search a contractor by name or license number on ProGuild above, or look the license up directly on the DBPR portal at myfloridalicense.com. A valid Florida license number follows a letter-prefix format such as CCC (roofing), CAC (air conditioning), EC (electrical) or CGC (general).',
@@ -95,7 +107,7 @@ export default function Page() {
         <div className="bg-white border-b" style={{ borderColor: '#E8E2D9' }}>
           <div className="max-w-4xl mx-auto px-6 py-10">
             <h1 className="text-4xl font-bold mb-3" style={{ color: '#0A1628', fontFamily: "'DM Serif Display', serif" }}>
-              Verify a Florida contractor&apos;s license
+              Florida contractor license lookup
             </h1>
             <p className="text-base mb-6" style={{ color: '#4B5563' }}>
               Search by name or DBPR license number. ProGuild profiles are built from official Florida
