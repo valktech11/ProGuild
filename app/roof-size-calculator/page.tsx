@@ -6,9 +6,13 @@ import type { Metadata } from 'next'
 import RoofCalculatorClient from './client'
 
 export const metadata: Metadata = {
-  title: 'Free Roof Size Calculator | Instant Roof Measurement by Address',
+  // Title/description aligned to the GSC queries this page already ranks for
+  // ("free roof size calculator by address", "free satellite roof measurements")
+  // — leads with "free", keeps "by address", and adds "satellite" to match the
+  // measurement queries the old title ("Instant") missed.
+  title: 'Free Roof Size Calculator — Satellite Roof Measurement by Address',
   description:
-    'Get an instant roof size estimate by entering your address — no drawing, no ladder, no measuring tape required. See your roof square footage, roofing squares, and pitch in seconds.',
+    'Free roof size calculator — enter your address for an instant satellite roof measurement. See your roof square footage, roofing squares and pitch in seconds. No drawing, ladder or measuring tape.',
   keywords: [
     'roof size calculator', 'how big is my roof', 'roof square footage calculator',
     'roof measurement tool', 'roofing squares calculator', 'roof area calculator',

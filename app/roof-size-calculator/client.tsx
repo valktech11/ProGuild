@@ -126,7 +126,7 @@ export default function RoofCalculatorClient() {
             Free • Results in seconds • No sign-up required
           </div>
           <h1 style={{ fontSize: 36, fontWeight: 800, color: NAVY, margin: '0 0 12px', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
-            Free Roof Size Calculator
+            Free Roof Size Calculator by Address
           </h1>
           <p style={{ fontSize: 18, color: '#475569', margin: 0, lineHeight: 1.5 }}>
             Enter your address and get an instant roof measurement.<br />
