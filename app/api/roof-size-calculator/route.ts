@@ -299,7 +299,8 @@ export async function POST(req: NextRequest) {
                       + (serviced ? 'Serviced area.' : 'WAITLIST — no contractors in this state yet.')
                       + ' Submitted via roof-size-calculator.',
     lead_source:      serviced ? 'roof_calculator' : 'roof_calculator_waitlist',
-    lead_status:      'new_lead',
+    lead_status:      'lead_in',   // roofing pipeline entry stage; 'new_lead' is not in the leads_lead_status_check constraint
+
     contact_state:    state,
   }).select('id').single()
 
