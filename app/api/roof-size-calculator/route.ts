@@ -9,6 +9,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { geocodeAddress } from '@/lib/geocode'
 import { getSupabaseAdmin } from '@/lib/supabase'
+import { Resend } from 'resend'
 
 const GOOGLE_KEY = process.env.GOOGLE_SOLAR_API_KEY || ''
 
@@ -318,6 +319,33 @@ export async function POST(req: NextRequest) {
     pro_id:       ORG_PRO_ID,
     square_count: squares,
   })
+
+  // Alert ops of the new inbound lead. The calculator files leads under a house
+  // account, so no contractor is notified by the normal /api/leads path — email
+  // an ops inbox so these get seen and hand-routed. Best-effort: the lead is
+  // already saved, so a mail failure never fails the request.
+  try {
+    if (process.env.RESEND_API_KEY) {
+      const alertTo = process.env.LEADS_ALERT_EMAIL || process.env.EMAIL_FROM || 'contact@proguild.ai'
+      const resend  = new Resend(process.env.RESEND_API_KEY)
+      await resend.emails.send({
+        from:    process.env.EMAIL_FROM || 'leads@proguild.ai',
+        to:      alertTo,
+        subject: `New roof-calculator lead — ${name} (${squares} squares, ${state ?? 'unknown'})${serviced ? '' : ' [WAITLIST]'}`,
+        html:
+          `<h2>New roof-size-calculator lead</h2>` +
+          `<p><strong>${name}</strong> · ${email}${phone ? ' · ' + phone : ''}</p>` +
+          `<p><strong>Address:</strong> ${address}</p>` +
+          `<p><strong>Roof:</strong> ${sqft} sq ft · ${squares} squares · pitch ${pitch}</p>` +
+          `<p><strong>State:</strong> ${state ?? 'unknown'} — ${serviced ? 'serviced area' : 'WAITLIST (no contractors in this state yet)'}</p>` +
+          `<p><strong>Lead ID:</strong> ${lead.id}</p>`,
+      })
+    } else {
+      console.warn('[roof-calc] RESEND_API_KEY not set — skipping lead alert for', lead.id)
+    }
+  } catch (e: any) {
+    console.error('[roof-calc] lead alert email failed (non-fatal):', e?.message)
+  }
 
   return NextResponse.json({ ok: true, leadId: lead.id, serviced })
 }
