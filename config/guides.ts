@@ -224,6 +224,72 @@ export const GUIDES: Guide[] = [
       { type: 'cta', text: 'Read: Florida license codes explained', href: '/guides/florida-contractor-license-codes-explained', label: 'License codes guide →' },
     ],
   },
+
+  // ───────────────────────────────────────────────────────────────────────────
+  {
+    slug: 'how-to-measure-a-roof-from-satellite',
+    category: 'Roofing',
+    title: 'How to Measure a Roof from Satellite (Free, No Ladder)',
+    metaTitle: 'How to Measure a Roof from Satellite — Free, No Ladder | ProGuild',
+    description:
+      'How satellite roof measurement works, how to measure your roof from your address for free, and what it can and cannot tell you — no ladder, drone or contractor visit.',
+    datePublished: '2026-12-26',
+    dateModified: '2026-12-26',
+    readMins: 4,
+    keywords: ['measure roof from satellite', 'measure roof from satellite free', 'satellite roof measurement', 'measure my roof online', 'how to measure a roof without climbing'],
+    blocks: [
+      { type: 'p', text: 'Measuring a roof used to mean climbing a ladder with a tape measure, or paying for a drone flyover. Satellite roof measurement replaces both. Using high-resolution overhead imagery, you can estimate your roof’s area, square count and dominant pitch from your address alone — for free, in seconds.' },
+      { type: 'h2', text: 'How satellite roof measurement works' },
+      { type: 'p', text: 'Overhead aerial imagery is analysed to identify the roof outline, the individual roof planes (facets), and the angle of each plane. From that, the total roof area is calculated. Because the imagery is captured from directly above and the pitch of each plane is factored in, the result reflects the actual sloped surface area — not just the flat footprint of the house.' },
+      { type: 'callout', text: 'This matters: a steep roof has considerably more surface area than the ground floor beneath it. Measuring the flat footprint alone undercounts the roof, which is why pitch-aware satellite measurement is more accurate than reading a lot line.' },
+      { type: 'h2', text: 'Measure your roof in three steps' },
+      { type: 'ol', items: [
+        'Enter your property address in the roof size calculator and select it from the dropdown.',
+        'The tool analyses satellite imagery of your roof automatically — no drawing or tracing.',
+        'Read your results: roof area in square feet, roofing squares, and dominant pitch.',
+      ]},
+      { type: 'cta', text: 'Measure your roof from satellite free', href: '/roof-size-calculator', label: 'Open the roof calculator →' },
+      { type: 'h2', text: 'How accurate is it?' },
+      { type: 'p', text: 'A satellite measurement is typically within 5–10% of a physical field measurement — more than enough to understand the scale of the job and sanity-check a contractor’s quote. Roof pitch is expressed as rise over run: a 4/12 to 6/12 roof is walkable, while anything above 8/12 is steep enough to require harnesses and roof jacks, which affects labor.' },
+      { type: 'h2', text: 'What it can’t tell you' },
+      { type: 'ul', items: [
+        'Condition — whether shingles are curling, cracked, or losing granules.',
+        'Whether the decking beneath is rotted or soft.',
+        'Whether flashing has failed around a chimney or valley.',
+        'Damage that occurred after the imagery was captured.',
+      ]},
+      { type: 'p', text: 'For a claim, a permit, or a final contract, a licensed roofer still needs to inspect in person. Satellite measurement is for estimating size and comparing quotes — not for assessing damage.' },
+      { type: 'cta', text: 'Find licensed roofers in Florida', href: '/fl/roofing', label: 'Browse roofers →' },
+    ],
+  },
+
+  // ───────────────────────────────────────────────────────────────────────────
+  {
+    slug: 'how-many-roofing-squares-is-my-roof',
+    category: 'Roofing',
+    title: 'How Many Roofing Squares Is My Roof?',
+    metaTitle: 'How Many Roofing Squares Is My Roof? (Free Calculator) | ProGuild',
+    description:
+      'What a roofing square is, how to find how many squares your roof is from your address, and how square count translates into shingle bundles and material estimates.',
+    datePublished: '2026-12-26',
+    dateModified: '2026-12-26',
+    readMins: 4,
+    keywords: ['how many squares is my roof', 'roofing squares calculator', 'what is a roofing square', 'convert square feet to roofing squares', 'roof squares by address'],
+    blocks: [
+      { type: 'p', text: 'Homeowners think in square feet. Roofing contractors think in squares. If you’re getting a roof quote, knowing your square count up front is the single easiest way to compare bids and spot one that’s missing work.' },
+      { type: 'h2', text: 'What is a roofing square?' },
+      { type: 'p', text: 'One roofing square equals 100 square feet of roof area. Every quote, material order and labor estimate in the industry is priced per square. A 2,200-square-foot roof is a 22-square roof. Most single-family homes fall between 15 and 40 squares.' },
+      { type: 'h2', text: 'How to find your square count' },
+      { type: 'p', text: 'You don’t need to climb up to find out. ProGuild’s free calculator estimates your roof area from your address using satellite imagery and converts it straight into squares — accounting for pitch, so it reflects the actual roof surface rather than the flat footprint.' },
+      { type: 'cta', text: 'Find your square count free', href: '/roof-size-calculator', label: 'Open the roof calculator →' },
+      { type: 'h2', text: 'From squares to materials' },
+      { type: 'p', text: 'Square count is what a contractor uses to order materials. For asphalt shingles, three bundles cover one square, so a 22-square roof needs roughly 66 bundles — plus a waste factor of about 10% for a simple gable roof or 15% for a complex roof with many hips and valleys. Underlayment, drip edge, ridge vent and fasteners all scale with square count too.' },
+      { type: 'callout', text: 'Why this matters: if a contractor says your roof is 40 squares and your own measurement says 22, that gap is worth a conversation before you sign anything.' },
+      { type: 'h2', text: 'Next steps' },
+      { type: 'p', text: 'Once you know your squares, get itemized bids and confirm each roofer holds an active Florida CCC or RCC license. For more on what moves the final number, see our guide on roof replacement cost.' },
+      { type: 'cta', text: 'Read: what drives roof replacement cost', href: '/guides/what-drives-roof-replacement-cost-florida', label: 'Roof cost guide →' },
+    ],
+  },
 ]
 
 const GUIDE_MAP: Record<string, Guide> = {}
