@@ -727,6 +727,20 @@ export default function HomePage() {
                   ))}
                 </div>
               </div>
+              <div>
+                <div className="font-bold mb-4 text-xs uppercase tracking-widest" style={{ color: '#6E6456' }}>Free Tools</div>
+                <div className="space-y-3">
+                  {[['/verify-license','Contractor License Lookup'],['/roof-size-calculator','Roof Size Calculator'],['/roof-visualizer','Roof Visualizer'],['/guides','Homeowner Guides']].map(([href, label]) => (
+                    <Link key={href} href={href}
+                      className="block transition-colors text-sm"
+                      style={{ color: '#4B5563' }}
+                      onMouseEnter={e => (e.currentTarget.style.color = '#0F766E')}
+                      onMouseLeave={e => (e.currentTarget.style.color = '#4B5563')}>
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 

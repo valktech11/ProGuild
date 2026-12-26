@@ -509,6 +509,16 @@ export default function RoofCalculatorClient() {
         )}
       </main>
 
+      {/* Related guides — topical cluster / internal links */}
+      <div style={{ maxWidth: 680, margin: '0 auto', padding: '0 24px 64px' }}>
+        <h2 style={{ fontSize: 20, fontWeight: 700, color: '#0A1628', marginBottom: 16 }}>Related guides</h2>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <a href="/guides/what-drives-roof-replacement-cost-florida" style={{ color: '#0F766E', fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>What drives roof replacement cost in Florida →</a>
+          <a href="/guides/how-to-hire-a-roofing-contractor-in-florida" style={{ color: '#0F766E', fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>How to hire a roofing contractor in Florida →</a>
+          <a href="/verify-license" style={{ color: '#0F766E', fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>Verify a Florida contractor&apos;s license →</a>
+        </div>
+      </div>
+
       {/* Footer */}
       {/* Contractor CTA footer */}
       <div style={{ background: '#0F172A', borderTop: '1px solid #1E293B', padding: '32px 24px', textAlign: 'center' }}>
