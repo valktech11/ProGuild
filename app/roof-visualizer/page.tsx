@@ -4,6 +4,7 @@
 
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import SiteFooter from '@/components/layout/SiteFooter'
 import RoofVisualizerClient from './client'
 import { getSupabaseAdmin } from '@/lib/supabase'
 
@@ -96,6 +97,7 @@ export default async function RoofVisualizerPage() {
       <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F5F4EF' }} />}>
         <RoofVisualizerClient skus={skus as any} />
       </Suspense>
+      <SiteFooter />
     </>
   )
 }

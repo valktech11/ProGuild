@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
+import SiteFooter from '@/components/layout/SiteFooter'
 import Link from 'next/link'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { initials, avatarColor, starsHtml, isPaid } from '@/lib/utils'
@@ -184,6 +185,7 @@ export default async function TradeCityPage({ params }: Props) {
           </div>
         </div>
       </div>
+      <SiteFooter />
     </div>
   )
 }

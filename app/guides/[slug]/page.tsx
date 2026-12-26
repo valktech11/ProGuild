@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/layout/Navbar'
+import SiteFooter from '@/components/layout/SiteFooter'
 import { GUIDES, getGuide, type GuideBlock } from '@/config/guides'
 
 export const revalidate = 86400
@@ -157,6 +158,7 @@ export default async function GuidePage(
           </div>
         </article>
       </div>
+      <SiteFooter />
     </>
   )
 }
