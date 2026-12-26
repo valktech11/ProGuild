@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import TradeLandingClient from './TradeLandingClient'
 import GroupLandingPage from './GroupLandingPage'
+import SiteFooter from '@/components/layout/SiteFooter'
 
 // ISR: this directory had no revalidate, so every crawl re-rendered it live
 // (DB query + SSR) — a Fluid CPU drain under Googlebot load. Cache the rendered
@@ -360,6 +361,7 @@ export default async function SlugPage(
       initialPros={pros as any[]}
       totalCount={count}
     />
+    <SiteFooter />
     </>
   )
 }

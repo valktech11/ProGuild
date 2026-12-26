@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/layout/Navbar'
+import SiteFooter from '@/components/layout/SiteFooter'
 import { DBPR_TRADES } from '@/config/dbpr-trades'
 import { GUIDES } from '@/config/guides'
 import VerifyClient from './VerifyClient'
@@ -197,6 +198,7 @@ export default function Page() {
           </section>
         </div>
       </div>
+      <SiteFooter />
     </>
   )
 }

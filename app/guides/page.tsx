@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Navbar from '@/components/layout/Navbar'
+import SiteFooter from '@/components/layout/SiteFooter'
 import { GUIDES } from '@/config/guides'
 
 const SITE = 'https://proguild.ai'
@@ -60,6 +61,7 @@ export default function Page() {
           </div>
         </div>
       </div>
+      <SiteFooter />
     </>
   )
 }

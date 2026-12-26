@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/layout/Navbar'
+import SiteFooter from '@/components/layout/SiteFooter'
 import { SOLUTIONS, getSolution, TYPICAL_STACK } from '@/config/solutions'
 
 export const revalidate = 86400
@@ -161,6 +162,7 @@ export default async function SolutionPage(
           </div>
         </div>
       </div>
+      <SiteFooter />
     </>
   )
 }
