@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     'how many squares is my roof', 'roof replacement cost calculator',
   ],
   openGraph: {
-    title: 'Free Roof Size Calculator — Instant Measurement by Address',
-    description: 'Enter your address and get an instant roof size estimate using satellite imagery. No drawing required.',
+    title: 'Free Roof Size Calculator — Satellite Roof Measurement by Address',
+    description: 'Free roof size calculator — enter your address for an instant satellite roof measurement. See your roof square footage, roofing squares and pitch in seconds.',
     url: 'https://proguild.ai/roof-size-calculator',
     siteName: 'ProGuild',
     type: 'website',
