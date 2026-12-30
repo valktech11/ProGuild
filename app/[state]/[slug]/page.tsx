@@ -261,7 +261,7 @@ export async function generateMetadata(
   if (grp) {
     return {
       title: `${grp.label} Contractors in ${name} — ProGuild.ai`,
-      description: `Find verified ${grp.label.toLowerCase()} contractors in ${name}. ${grp.description} Every license state-checked. Zero lead fees.`,
+      description: `Find verified ${grp.label.toLowerCase()} contractors in ${name}. ${grp.description} Licenses state-checked. Zero lead fees.`,
       alternates: { canonical: `https://proguild.ai/${state.toLowerCase()}/${slug.toLowerCase()}` },
     }
   }

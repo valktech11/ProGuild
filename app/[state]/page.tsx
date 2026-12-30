@@ -98,7 +98,7 @@ export async function generateMetadata(
   const name = info?.name || state.toUpperCase()
   return {
     title: `Verified Trade Professionals in ${name} — ProGuild.ai`,
-    description: `Find licensed electricians, plumbers, HVAC techs, roofers and more in ${name}. Every license checked against the state licensing database. Zero lead fees — contact pros directly. ProGuild.ai`,
+    description: `Find licensed electricians, plumbers, HVAC techs, roofers and more in ${name}. Licenses checked against the state licensing database. Zero lead fees — contact pros directly. ProGuild.ai`,
     alternates: { canonical: `https://proguild.ai/${state.toLowerCase()}` },
   }
 }
@@ -145,7 +145,7 @@ export default async function StateLandingPage(
           </h1>
 
           <p className="pg-rise text-lg leading-relaxed mb-6 max-w-xl" style={{ color: '#4B5563', animationDelay: '.06s' }}>
-            Browse {info.name} contractors by trade — every license checked against {body} before they appear.
+            Browse {info.name} contractors by trade — licenses checked against {body} before they appear.
             No lead fees, no shared leads, no middleman.
           </p>
 

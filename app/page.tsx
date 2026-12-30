@@ -6,7 +6,7 @@ import HomeClient from './HomeClient'
 // scrapers (FB/LinkedIn/Slack link unfurls) get real tags, not layout defaults.
 const title = 'ProGuild — Find Licensed, DBPR-Verified Contractors in Florida'
 const description =
-  'ProGuild is the verified network for Florida’s skilled trades. Find licensed roofers, HVAC techs, electricians, plumbers and more — every license checked against Florida DBPR records. No shared leads. Always free for homeowners.'
+  'ProGuild is the verified network for Florida’s skilled trades. Find licensed roofers, HVAC techs, electricians, plumbers and more — licenses verified against Florida DBPR records. No shared leads. Always free for homeowners.'
 const canonical = 'https://proguild.ai'
 
 export const metadata: Metadata = {

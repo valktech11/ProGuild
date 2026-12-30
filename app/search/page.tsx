@@ -8,7 +8,7 @@ import SearchClient from './SearchClient'
 const canonical = 'https://proguild.ai/search'
 const title = 'Search Licensed Florida Contractors by Trade & City | ProGuild'
 const description =
-  'Search ProGuild’s network of DBPR-verified Florida contractors by trade and city — roofing, HVAC, electrical, plumbing, pool, solar and more. Every license checked against state records. No shared leads.'
+  'Search ProGuild’s network of DBPR-verified Florida contractors by trade and city — roofing, HVAC, electrical, plumbing, pool, solar and more. Licenses checked against state records. No shared leads.'
 
 export async function generateMetadata(
   { searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }
