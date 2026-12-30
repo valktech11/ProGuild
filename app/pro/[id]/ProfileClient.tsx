@@ -579,6 +579,14 @@ export default function ProfileClient({ initialPro = null }: { initialPro?: any 
   // spec item #1: display name always parsed, never raw DBPR
   const displayName = proDisplayName(pro.full_name)
   const hasLicense    = proLicenses.length > 0 || !!pro.license_number
+  // License-claim gate (mirror of app/pro/[id]/page.tsx metadata). Only assert
+  // "DBPR Verified / Active / Verified Contractor / Licensed" when a real license
+  // number exists, status is 'active', and a present expiry is still in the future.
+  // Null-license imports (e.g. Hurricane Hero / specialty), rows with no expiry on
+  // file, and stale 'active' rows past expiry carry NO regulatory claims.
+  const _expMs = pro.license_expiry_date ? new Date(pro.license_expiry_date).getTime() : null
+  const licenseActive  = !!pro.license_number && pro.license_status === 'active' && _expMs !== null && _expMs >= Date.now()
+  const licenseExpired = !!pro.license_number && (pro.license_status === 'expired' || (_expMs !== null && _expMs < Date.now()))
   const hasOsha       = !!pro.osha_card_type
   const hasInsurance  = pro.insurance_status === 'active'
   const hasCredentials = hasLicense || hasOsha || hasInsurance
@@ -608,7 +616,7 @@ export default function ProfileClient({ initialPro = null }: { initialPro?: any 
     '@id': `${siteUrl}/pro/${pro.slug || pro.id}`,
     name: displayName,
     url: `${siteUrl}/pro/${pro.slug || pro.id}`,
-    description: pro.bio || `Licensed ${trade} in ${location}. DBPR verified.`,
+    description: pro.bio || (licenseActive ? `Licensed ${trade} in ${location}. DBPR verified.` : `${trade} in ${location}.`),
     address: {
       '@type': 'PostalAddress',
       addressLocality: pro.city || '',
@@ -616,7 +624,7 @@ export default function ProfileClient({ initialPro = null }: { initialPro?: any 
       addressCountry: 'US',
     },
     ...(pro.license_number ? { identifier: { '@type': 'PropertyValue', name: 'DBPR License', value: pro.license_number } } : {}),
-    ...(pro.is_verified ? { hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', recognizedBy: { '@type': 'Organization', name: 'Florida DBPR' } } } : {}),
+    ...(licenseActive ? { hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', recognizedBy: { '@type': 'Organization', name: 'Florida DBPR' } } } : {}),
     ...(reviewCnt > 0 && pro.avg_rating > 0 ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: pro.avg_rating.toFixed(1), reviewCount: reviewCnt, bestRating: 5, worstRating: 1 } } : {}),
   }
 
@@ -701,7 +709,9 @@ export default function ProfileClient({ initialPro = null }: { initialPro?: any 
               {/* Eyebrow: trade type, top-left */}
               <div className="absolute top-4 left-6">
                 <div className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'rgba(255,255,255,0.55)' }}>
-                  {pro.state ? `Verified ${STATE_NAMES[pro.state.toUpperCase()] || pro.state} Contractor` : 'Verified Licensed Contractor'}
+                  {licenseActive
+                    ? (pro.state ? `Verified ${STATE_NAMES[pro.state.toUpperCase()] || pro.state} Contractor` : 'Verified Licensed Contractor')
+                    : (pro.state ? `${STATE_NAMES[pro.state.toUpperCase()] || pro.state} Business Listing` : 'Business Listing')}
                 </div>
               </div>
             </div>
@@ -767,7 +777,7 @@ export default function ProfileClient({ initialPro = null }: { initialPro?: any 
                           target="_blank" rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-full transition-all hover:opacity-80"
                           style={{ background: 'rgba(15,118,110,0.07)', color: '#0F766E', border: '1px solid rgba(15,118,110,0.2)' }}>
-                          <ShieldBadge size={12} /> FL License #{pro.license_number} · Verified ↗
+                          <ShieldBadge size={12} /> FL License #{pro.license_number}{licenseActive ? ' · Verified' : ''} ↗
                         </a>
                         {/* spec item #6: Guild Verified only when is_claimed */}
                         {pro.is_claimed && pro.is_verified && (
@@ -924,17 +934,17 @@ export default function ProfileClient({ initialPro = null }: { initialPro?: any 
                   <div className="bg-white rounded-2xl border p-5" style={{ borderColor: '#E8E2D9' }}>
                     <div className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#6E6456' }}>About this pro</div>
                     <p className="text-sm leading-relaxed mb-5" style={{ color: '#4B5563' }}>
-                      {pro.bio || `Licensed ${trade.toLowerCase()} serving ${pro.city || 'Florida'} and surrounding areas. Connect directly to discuss your project.`}
+                      {pro.bio || `${licenseActive ? 'Licensed ' : ''}${trade.toLowerCase()} serving ${pro.city || 'Florida'} and surrounding areas. Connect directly to discuss your project.`}
                     </p>
                     {/* spec item #6: verified facts only, remove unavailable metrics */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-4 mt-2">
                       {[
-                        {
+                        ...(licenseActive ? [{
                           icon: <ShieldBadge size={18} />,
                           label: 'Florida DBPR Verified',
                           sub: 'License confirmed with the state',
-                        },
-                        {
+                        }] : []),
+                        ...(licenseActive ? [{
                           icon: (
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <polyline points="20 6 9 17 4 12"/>
@@ -942,7 +952,15 @@ export default function ProfileClient({ initialPro = null }: { initialPro?: any 
                           ),
                           label: 'Active License',
                           sub: pro.license_expiry_date ? `Valid through ${new Date(pro.license_expiry_date).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', year: 'numeric' })}` : 'Currently active',
-                        },
+                        }] : licenseExpired ? [{
+                          icon: (
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B45309" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>
+                            </svg>
+                          ),
+                          label: 'License Expired',
+                          sub: pro.license_expiry_date ? `Expired ${new Date(pro.license_expiry_date).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', year: 'numeric' })}` : 'Not currently active',
+                        }] : []),
                         {
                           icon: (
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -1187,7 +1205,7 @@ export default function ProfileClient({ initialPro = null }: { initialPro?: any 
                     {proLicenses.length > 0
                       ? proLicenses.map(lic => <div key={lic.id}><CredCard lic={lic} /></div>)
                       : pro.license_number
-                        ? <CredCard lic={{ id: 'legacy', trade_name: trade, license_number: pro.license_number, license_expiry_date: pro.license_expiry_date, license_status: pro.license_status || 'active', is_primary: true }} />
+                        ? <CredCard lic={{ id: 'legacy', trade_name: trade, license_number: pro.license_number, license_expiry_date: pro.license_expiry_date, license_status: pro.license_status || 'unknown', is_primary: true }} />
                         : <div className="text-sm py-4 text-center" style={{ color: '#6E6456' }}>No license on file</div>
                     }
 

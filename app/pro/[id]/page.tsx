@@ -77,15 +77,27 @@ export async function generateMetadata(
   const canonicalPath = `/pro/${pro.slug || pro.id}`
   const canonical = `https://proguild.ai${canonicalPath}`
 
-  const title = `${displayName} — Licensed ${trade} in ${location} | ProGuild`
-  const licenseLine = pro.license_number
+  // License-claim gate: only assert "Licensed"/"DBPR-verified"/"Active" when the
+  // row actually backs it — a real license number, status 'active', and a present
+  // expiry still in the future. Imported rows with a null license number
+  // (e.g. specialty/other-trades), no expiry on file, or a stale 'active' status past
+  // expiry must NOT carry regulatory claims. See ProfileClient for the on-page equivalent.
+  const _expMs = pro.license_expiry_date ? new Date(pro.license_expiry_date).getTime() : null
+  const licenseActive = !!pro.license_number && pro.license_status === 'active' && _expMs !== null && _expMs >= Date.now()
+
+  const title = licenseActive
+    ? `${displayName} — Licensed ${trade} in ${location} | ProGuild`
+    : `${displayName} — ${trade} in ${location} | ProGuild`
+  const licenseLine = licenseActive
     ? ` License #${pro.license_number} — Active through ${
         pro.license_expiry_date
           ? new Date(pro.license_expiry_date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
           : 'current'
       }.`
     : ''
-  const description = `Contact ${displayName}, a DBPR-verified ${trade.toLowerCase()} in ${location}.${licenseLine}`
+  const description = licenseActive
+    ? `Contact ${displayName}, a DBPR-verified ${trade.toLowerCase()} in ${location}.${licenseLine}`
+    : `Contact ${displayName}, a ${trade.toLowerCase()} in ${location}.`
 
   // Thin-content floor. Many of the 100k+ imported DBPR profiles are sparse
   // (name + license only). Indexing near-empty pages dilutes the site and
