@@ -166,6 +166,22 @@ export async function GET(req: NextRequest) {
 
   } // end while (pagination)
 
+  // ── SYNC pros.license_status WITH EXPIRY (denormalized import column) ────────
+  // The loop above maintains the pro_licenses table, but the public profile and
+  // the /pro/[id] verification gate read the denormalized pros.license_status /
+  // pros.license_expiry_date columns. Those are never touched by the loop above,
+  // so a row's expiry can pass while pros.license_status stays 'active'. Flip any
+  // such stale row to 'expired' (single bulk update; expiry date is source of truth).
+  if (!dryRun) {
+    const { error: proStatusErr } = await sb
+      .from('pros')
+      .update({ license_status: 'expired' })
+      .not('license_expiry_date', 'is', null)
+      .lt('license_expiry_date', todayStr)
+      .neq('license_status', 'expired')
+    if (proStatusErr) console.error('[license-check] pros.license_status sync error:', proStatusErr.message)
+  }
+
   // ── INSURANCE CHECK ────────────────────────────────────────────────────────
   const { data: insData } = await sb.from('pro_insurance').select('*, pros!inner(id, full_name, email, is_claimed)')
     .not('expiry_date', 'is', null)
