@@ -129,7 +129,13 @@ export default function DigitalCardPage() {
             <div className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Licenses</div>
             <div className="space-y-2">
               {licenses.length > 0 ? licenses.map(lic => {
-                const c = statusColor(lic.license_status)
+                // Expiry date is source of truth — don't trust a stale 'active' status.
+                const _exp = lic.license_expiry_date ? new Date(lic.license_expiry_date).getTime() : null
+                const _expired  = lic.license_status === 'expired' || (_exp !== null && _exp < Date.now())
+                const _active   = !_expired && lic.license_status === 'active' && _exp !== null && _exp >= Date.now()
+                const _expiring = !_expired && lic.license_status === 'expiring_soon' && _exp !== null && _exp >= Date.now()
+                const _display  = _active ? 'active' : _expiring ? 'expiring_soon' : _expired ? 'expired' : 'unknown'
+                const c = statusColor(_display)
                 const expiryStr = lic.license_expiry_date
                   ? new Date(lic.license_expiry_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
                   : null
@@ -141,15 +147,27 @@ export default function DigitalCardPage() {
                       <div className="text-sm text-gray-400">{lic.license_number}{expiryStr ? ` · exp ${expiryStr}` : ''}</div>
                     </div>
                     <span className={`text-xs font-semibold ${c.text}`}>
-                      {lic.license_status === 'active' ? '✓ Active' : lic.license_status === 'expiring_soon' ? '⚠️ Expiring' : lic.license_status === 'expired' ? '🔴 Expired' : '—'}
+                      {_display === 'active' ? '✓ Active' : _display === 'expiring_soon' ? '⚠️ Expiring' : _display === 'expired' ? '🔴 Expired' : '—'}
                     </span>
                   </div>
                 )
               }) : (
-                <div className="flex items-center gap-2 px-3 py-2 rounded-xl border bg-amber-50 border-amber-200">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0" />
-                  <span className="text-xs font-semibold text-amber-700">Licensed · {pro.license_number}</span>
-                </div>
+                (() => {
+                  // Only claim "Licensed" when the denormalized license is genuinely active.
+                  const _pexp = pro.license_expiry_date ? new Date(pro.license_expiry_date).getTime() : null
+                  const _pactive = pro.license_status === 'active' && _pexp !== null && _pexp >= Date.now()
+                  return _pactive ? (
+                    <div className="flex items-center gap-2 px-3 py-2 rounded-xl border bg-green-50 border-green-200">
+                      <span className="w-2 h-2 rounded-full bg-green-500 flex-shrink-0" />
+                      <span className="text-xs font-semibold text-green-700">Licensed · {pro.license_number}</span>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2 px-3 py-2 rounded-xl border bg-gray-50 border-gray-200">
+                      <span className="w-2 h-2 rounded-full bg-gray-400 flex-shrink-0" />
+                      <span className="text-xs font-semibold text-gray-600">License #{pro.license_number} · on file</span>
+                    </div>
+                  )
+                })()
               )}
             </div>
           </div>
